@@ -11,13 +11,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scope:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@a01780fd1e8988376ca657a8890b1b43e101d07f # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@3807731e436820adb0ea705d3e5d741012d60046 # main
     with:
       force-full: false
   browser-compatibility:
     if: ${{ needs.scope.outputs.run == 'true' }}
     needs: ["scope"]
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@a01780fd1e8988376ca657a8890b1b43e101d07f # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@3807731e436820adb0ea705d3e5d741012d60046 # main
     with:
       node-version: '24'
       force-full: true
