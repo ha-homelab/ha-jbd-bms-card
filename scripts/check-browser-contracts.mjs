@@ -2,8 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { verifyBrowserCoverage } from "./check-browser-coverage.mjs";
 
-// renovate: toolkit-reference
-const TOOLKIT_REF = "ce02fff623060ca402df0bef0e1f7dbc179b91ac";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 assert.match(read(".gitattributes"), /^\* text=auto eol=lf$/m, "Keep the same distributable bytes on Windows and Unix");
@@ -38,7 +36,10 @@ for (const name of ["playwright", "playwright-core"]) {
 }
 
 const workflow = read(".github/workflows/ci.yml");
-assert.match(workflow, new RegExp(String.raw`uses: victron-venus\/venus-os-ci-toolkit\/\.github\/workflows\/typescript-ci\.yml@${TOOLKIT_REF}`));
+const toolkitCall = workflow.match(
+  /uses: victron-venus\/venus-os-ci-toolkit\/\.github\/workflows\/typescript-ci\.yml@([0-9a-f]{40})\b/,
+);
+assert.ok(toolkitCall, "ci.yml must call the toolkit's TypeScript workflow at an immutable revision");
 assert.match(workflow, /force-full: true/);
 assert.match(workflow, /browser-platform-scope: all/);
 assert.match(workflow, /browser-matrix-file: \.github\/browser-compatibility\.json/);
